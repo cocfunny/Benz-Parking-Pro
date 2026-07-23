@@ -1,0 +1,143 @@
+<mxfile host="Electron" modified="2023-10-27T10:00:00.000Z" agent="Mozilla/5.0" version="22.0.4" type="device">
+  <diagram id="dfd" name="Data Flow Diagram">
+    <mxGraphModel dx="1000" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Boundaries -->
+        <mxCell id="boundary_frontend" value="Frontend Module" style="swimlane;whiteSpace=wrap;html=1;dashed=1;shadow=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="40" width="160" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary_backend" value="Backend Microservices" style="swimlane;whiteSpace=wrap;html=1;dashed=1;shadow=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="40" width="600" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary_infra" value="Infrastructure" style="swimlane;whiteSpace=wrap;html=1;dashed=1;shadow=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="40" width="200" height="520" as="geometry" />
+        </mxCell>
+
+        <!-- Actors -->
+        <mxCell id="actor_officer" value="Inspector/Officer" style="shape=actor;whiteSpace=wrap;html=1;shadow=1;rounded=1;" vertex="1" parent="boundary_frontend">
+          <mxGeometry x="50" y="60" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_member" value="Member" style="shape=actor;whiteSpace=wrap;html=1;shadow=1;rounded=1;" vertex="1" parent="boundary_frontend">
+          <mxGeometry x="50" y="220" width="60" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Services -->
+        <mxCell id="api_gateway" value="API Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;shadow=1;" vertex="1" parent="boundary_backend">
+          <mxGeometry x="40" y="160" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="violation_service" value="Violation Service&#xa;(Invoice Creation)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#22C55E;shadow=1;" vertex="1" parent="boundary_backend">
+          <mxGeometry x="240" y="80" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rules_service" value="Rules Service&#xa;(Fine Calculation)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#A855F7;shadow=1;" vertex="1" parent="boundary_backend">
+          <mxGeometry x="440" y="80" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="payment_service" value="Payment Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEFCE8;strokeColor=#EAB308;shadow=1;" vertex="1" parent="boundary_backend">
+          <mxGeometry x="240" y="240" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="notification_service" value="Notification Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#EF4444;shadow=1;" vertex="1" parent="boundary_backend">
+          <mxGeometry x="240" y="400" width="120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Infrastructure -->
+        <mxCell id="db" value="PostgreSQL DB" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;shadow=1;rounded=1;" vertex="1" parent="boundary_infra">
+          <mxGeometry x="60" y="70" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="rmq" value="RabbitMQ" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;shadow=1;rounded=1;" vertex="1" parent="boundary_infra">
+          <mxGeometry x="60" y="230" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="minio" value="MinIO (Storage)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;shadow=1;rounded=1;" vertex="1" parent="boundary_infra">
+          <mxGeometry x="60" y="390" width="80" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Edges (Sync) -->
+        <mxCell id="e1" edge="1" parent="1" source="actor_officer" target="api_gateway">
+          <mxGeometry relative="1" as="geometry" />
+          <mxCell value="1. Submit Violation (Sync)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];shadow=1;rounded=1;" vertex="1" connectable="0" parent="e1">
+            <mxGeometry x="-0.2" y="2" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+          </mxCell>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="api_gateway" target="violation_service">
+          <mxGeometry relative="1" as="geometry" />
+          <mxCell value="Proxy (Sync)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];shadow=1;rounded=1;" vertex="1" connectable="0" parent="e2">
+            <mxGeometry relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+          </mxCell>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="violation_service" target="rules_service">
+          <mxGeometry relative="1" as="geometry" />
+          <mxCell value="2. Calculate Fine (Sync)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];shadow=1;rounded=1;" vertex="1" connectable="0" parent="e3">
+            <mxGeometry relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+          </mxCell>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="violation_service" target="db">
+          <mxGeometry relative="1" as="geometry" />
+          <mxCell value="3. Save Violation &amp; Invoice" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];shadow=1;rounded=1;" vertex="1" connectable="0" parent="e4">
+            <mxGeometry relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+          </mxCell>
+        </mxCell>
+        
+        <!-- Edges (Async) -->
+        <mxCell id="e5" edge="1" parent="1" source="violation_service" target="rmq" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#FF3333;shadow=1;rounded=1;">
+          <mxGeometry relative="1" as="geometry" />
+          <mxCell value="4. Publish 'violation.created' (Async)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];shadow=1;rounded=1;" vertex="1" connectable="0" parent="e5">
+            <mxGeometry relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+          </mxCell>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="rmq" target="notification_service" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#FF3333;shadow=1;rounded=1;">
+          <mxGeometry relative="1" as="geometry" />
+          <mxCell value="5. Consume Event (Async)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];shadow=1;rounded=1;" vertex="1" connectable="0" parent="e6">
+            <mxGeometry relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+          </mxCell>
+        </mxCell>
+
+        <!-- Payment Flow -->
+        <mxCell id="e7" edge="1" parent="1" source="actor_member" target="api_gateway">
+          <mxGeometry relative="1" as="geometry" />
+          <mxCell value="6. Pay Invoice (Sync)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];shadow=1;rounded=1;" vertex="1" connectable="0" parent="e7">
+            <mxGeometry x="-0.2" y="-2" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+          </mxCell>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="api_gateway" target="payment_service">
+          <mxGeometry relative="1" as="geometry" />
+          <mxCell value="Proxy (Sync)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];shadow=1;rounded=1;" vertex="1" connectable="0" parent="e8">
+            <mxGeometry relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+          </mxCell>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="payment_service" target="db">
+          <mxGeometry relative="1" as="geometry" />
+          <mxCell value="7. Save Transaction (Sync)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];shadow=1;rounded=1;" vertex="1" connectable="0" parent="e9">
+            <mxGeometry relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+          </mxCell>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="payment_service" target="rmq" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#FF3333;shadow=1;rounded=1;">
+          <mxGeometry relative="1" as="geometry" />
+          <mxCell value="8. Publish 'payment.completed' (Async)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];shadow=1;rounded=1;" vertex="1" connectable="0" parent="e10">
+            <mxGeometry relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+          </mxCell>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="rmq" target="violation_service" style="edgeStyle=orthogonalEdgeStyle;dashed=1;strokeColor=#FF3333;shadow=1;rounded=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="200" />
+              <mxPoint x="900" y="140" />
+            </Array>
+          </mxGeometry>
+          <mxCell value="9. Consume 'payment.completed' (Async)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];shadow=1;rounded=1;" vertex="1" connectable="0" parent="e11">
+            <mxGeometry relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+          </mxCell>
+        </mxCell>
+
+        <!-- MinIO -->
+        <mxCell id="e12" edge="1" parent="1" source="violation_service" target="minio">
+          <mxGeometry relative="1" as="geometry" />
+          <mxCell value="Upload Photo (Sync)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];shadow=1;rounded=1;" vertex="1" connectable="0" parent="e12">
+            <mxGeometry relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+          </mxCell>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

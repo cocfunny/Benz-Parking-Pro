@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+.agents/
+
+# Next.js build output
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.pnp
+frontend/.pnp.*
+frontend/.yarn/*
+!frontend/.yarn/patches
+!frontend/.yarn/plugins
+!frontend/.yarn/releases
+!frontend/.yarn/versions
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.pnpm-debug.log*
+frontend/.env
+frontend/*.tsbuildinfo
+
+# Go build binaries
+backend/api-gateway/main
+backend/api-gateway/main.exe
+backend/violation-service/main
+backend/violation-service/main.exe
+backend/rules-service/main
+backend/rules-service/main.exe
+backend/payment-service/main
+backend/payment-service/main.exe
+backend/notification-service/main
+backend/notification-service/main.exe
+*.exe
+*.test
+*.out
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.production
+*.env
+
+# Temporary and Scratch files (AI generated)
+scratch/
+*.pyc
+__pycache__/
+
+# Drawio backups
+*.drawio.bkp
+*.~drawio
+
+# OS and IDE specific files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Go cache / vendor
+vendor/
+go.work
+go.work.sum
